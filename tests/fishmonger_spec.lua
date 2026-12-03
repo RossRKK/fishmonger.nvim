@@ -616,6 +616,28 @@ describe("terms.new", function()
   end)
 end)
 
+describe("terms.slot_of", function()
+  local terms
+
+  before_each(function()
+    terms = fresh_terms()
+  end)
+
+  it("finds a hosted buffer's slot in another tabpage, and nothing for a buffer no slot holds", function()
+    local first = vim.api.nvim_get_current_tabpage()
+    terms.show(1)
+    vim.cmd("tabnew")
+    local hosted = vim.api.nvim_create_buf(false, true)
+    terms.show(1)
+    terms.new({ buf = hosted })
+    local second = vim.api.nvim_get_current_tabpage()
+    vim.api.nvim_set_current_tabpage(first)
+
+    assert.same({ second, 2 }, { terms.slot_of(hosted) })
+    assert.same({}, { terms.slot_of(vim.api.nvim_create_buf(false, true)) })
+  end)
+end)
+
 describe("terms.move", function()
   local terms
 

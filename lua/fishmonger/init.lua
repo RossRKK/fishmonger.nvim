@@ -735,6 +735,14 @@ function M.dir(tab)
   return vim.fn.getcwd(-1, vim.api.nvim_tabpage_get_number(tab or vim.api.nvim_get_current_tabpage()))
 end
 
+--- The tabpage and slot holding `buf`, a terminal's or a hosted tab's, or nil when no slot does.
+---@param buf integer
+---@return integer? tab, integer? slot
+function M.slot_of(buf)
+  local _, slot, _, tab = owner_of_buf(buf)
+  return tab, slot
+end
+
 --- Focus an agent: switch to its tabpage and bring its terminal into the side
 --- window. The one action the agent view needs, and the reason the view belongs
 --- here rather than in a consumer -- crossing tabpages is fishmonger's business.

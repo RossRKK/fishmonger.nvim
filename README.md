@@ -148,6 +148,7 @@ the buffer's file.
 | `tabs(tab?)`                   | A tabpage's terminals as `{ slot, title, icon, hl, agent }`. `icon` is the status glyph: the agent's reported state, else the OSC title's leading glyph. |
 | `agents()`                     | Every reporting agent across every tabpage, blocked ones first. |
 | `focus(entry)`                 | Switch to an `agents()` entry's tabpage and surface its terminal. |
+| `slot_of(buf)`                 | The tabpage and slot holding a terminal or hosted buffer, or nil. |
 | `mark(kind)`                   | `<C-b>r` (`"read"`) / `<C-b>u` (`"unread"`): mark the current terminal's agent until its next status write. |
 | `files()`                      | `<C-b>f`: toggle the referenced-files list under the target terminal. |
 | `tour.toggle_note()`           | `<C-b>n`: hide or show the note above every tour's list. |
